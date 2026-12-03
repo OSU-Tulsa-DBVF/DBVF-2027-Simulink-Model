@@ -11,6 +11,28 @@ I_kgm2 = [0.15, 0, 0;
 
 %% propellers
 
+% each hub r_hub_cg is a 3x1 vec spanning the rows of this mat
+% radius from the CG to the hub, in body coordinates
+%  ccw     cw
+%  (1)     (2)
+%    \+---+/ 
+%     |   |
+%    /+---+\ 
+% (3)       (4)
+%  cw        ccw
+
+arm_length_m = .750/2;
+alm = arm_length_m;
+r_hub_cg_m = [.707*alm, .707*alm, -.707*alm, -.707*alm;
+              -.707*alm, .707*alm, -.707*alm, .707*alm;
+              0,0,0,0];
+
+% right hand rule about z positive down
+propeller_spin_directions = [-1; 1; 1; -1];
+
+% aerospace blockset uses x-rearward, y-right, z-up
+T_hub_body = diag([-1 1 -1]);
+
 %% motor dynamics
 I_0 = 0.31;
 
