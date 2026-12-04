@@ -27,6 +27,18 @@ r_hub_cg_m = [.707*alm, .707*alm, -.707*alm, -.707*alm;
               -.707*alm, .707*alm, -.707*alm, .707*alm;
               0,0,0,0];
 
+peo_path = fullfile('src/Propulsion/19x10E-PERF.PE0');
+
+n4412_path = fullfile('src/Propulsion/xf-naca4412-il-50000.csv');
+e63_path = fullfile('src/Propulsion/xf-e63-il-50000.csv');
+
+[radius_m, n_blades, prop_moi_kgm2, radial_edges, chord_distribution, twist_distribution_deg, APC_19x10E_airfoil] = load_propeller_data(peo_path, n4412_path, e63_path);
+APC_alpha_deg = APC_19x10E_airfoil.alpha;
+APC_Cl = APC_19x10E_airfoil.Cl;
+APC_Cd = APC_19x10E_airfoil.Cd;
+APC_Cm = APC_19x10E_airfoil.Cm;
+
+
 % right hand rule about z positive down
 propeller_spin_directions = [-1; 1; 1; -1];
 
@@ -89,7 +101,7 @@ s_to_us = 1.0E+6;
 
 test = 14;
 
-timestep = 0.005;
+timestep = 0.01;
 
 uT_to_gauss = 0.01;
 
@@ -100,4 +112,20 @@ ground_elevation_m = 221;
 % radius from the CG to the g, in body coordinates
 r_g_cg_m = [0.25, 0.25, -0.25, -0.25;
             -0.25, 0.25, -0.25, 0.25;
-            -0.3, -0.3, -0.3, -0.3];
+            -0.03, -0.03, -0.03, -0.03];
+
+%% X-Plane 12
+hr_to_sec = 3600;
+
+nvar = 33;
+
+OutputDim = num2cell(ones(1,nvar));
+OutputVar = repmat({'single'},[1,nvar]);
+
+Index1 = [10:8:8*nvar+6]';
+Index2 = Index1+1;
+Index3 = Index1+2;
+Index4 = Index1+3;
+
+Indices = [Index1, Index2, Index3, Index4]';
+Indices = reshape(Indices, [4*nvar,1]);
