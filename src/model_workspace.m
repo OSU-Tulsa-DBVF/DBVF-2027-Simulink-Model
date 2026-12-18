@@ -107,12 +107,39 @@ uT_to_gauss = 0.01;
 
 ground_elevation_m = 221;
 
+HIL_STATE_QUATERNION_0 = Simulink.Bus.createMATLABStruct( ...
+    'SL_Bus_MAVLink_HIL_STATE_QUATERNION_Packet');
+
+HIL_STATE_QUATERNION_0.MsgID       = uint32(115);
+HIL_STATE_QUATERNION_0.SystemID    = uint8(2);
+HIL_STATE_QUATERNION_0.ComponentID = uint8(51);
+HIL_STATE_QUATERNION_0.Sequence    = uint8(0);
+
+HIL_SENSOR_0 = Simulink.Bus.createMATLABStruct( ...
+    'SL_Bus_MAVLink_HIL_SENSOR_Packet');
+
+HIL_SENSOR_0.MsgID = uint32(107);
+HIL_SENSOR_0.SystemID = uint8(2);
+HIL_SENSOR_0.ComponentID = uint8(51);
+HIL_SENSOR_0.Sequence = uint8(0);
+
+HIL_GPS_0 = Simulink.Bus.createMATLABStruct( ...
+    'SL_Bus_MAVLink_HIL_GPS_Packet');
+
+HIL_GPS_0.MsgID = uint32(113);
+HIL_GPS_0.SystemID = uint8(2);
+HIL_GPS_0.ComponentID = uint8(51);
+HIL_GPS_0.Sequence = uint8(0);
+
 %% gear
 % each gear r_g_cg is a 3x1 vec spanning the rows of this mat
 % radius from the CG to the g, in body coordinates
 r_g_cg_m = [0.25, 0.25, -0.25, -0.25;
             -0.25, 0.25, -0.25, 0.25;
             -0.03, -0.03, -0.03, -0.03];
+
+gear_zeta = 0.7;
+gear_omega_n = 20*pi;
 
 %% X-Plane 12
 hr_to_sec = 3600;

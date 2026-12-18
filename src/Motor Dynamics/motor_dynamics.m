@@ -3,12 +3,12 @@ function [omega_dot, i_motor, i_batt] = motor_dynamics(mu, omega, V_batt, Q_prop
 
    off = (mu==0);
 
-   if all(off(:))
-       omega_dot = zeros(size(omega));
-       i_motor = zeros(size(omega));
-       i_batt = 0;
-       return
-   end
+   % if all(off(:))
+   %     omega_dot = zeros(size(omega));
+   %     i_motor = zeros(size(omega));
+   %     i_batt = 0;
+   %     return
+   % end
 
    V_motor = mu .* V_batt .* K_u;
 
@@ -19,10 +19,6 @@ function [omega_dot, i_motor, i_batt] = motor_dynamics(mu, omega, V_batt, Q_prop
    Q_drive = K_t .* (i_motor - I_0);
 
    omega_dot = (Q_drive - Q_prop) ./ J;
-
-   reverse = (omega <= 0) & (omega_dot <= 0);
-   omega_dot(reverse) = 0;
-   i_motor(reverse) = 0;
 
    mu_safe = mu;
    mu_safe(off) = 1;
