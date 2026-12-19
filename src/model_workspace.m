@@ -25,7 +25,7 @@ arm_length_m = .750/2;
 alm = arm_length_m;
 r_hub_cg_m = [.707*alm, .707*alm, -.707*alm, -.707*alm;
               -.707*alm, .707*alm, -.707*alm, .707*alm;
-              0,0,0,0];
+              .1,.1,.1,.1];
 
 peo_path = fullfile('src/Propulsion/19x10E-PERF.PE0');
 
@@ -107,6 +107,8 @@ uT_to_gauss = 0.01;
 
 ground_elevation_m = 221;
 
+evalin('base', 'load(''MAVLink_Buses.mat'')');
+
 HIL_STATE_QUATERNION_0 = Simulink.Bus.createMATLABStruct( ...
     'SL_Bus_MAVLink_HIL_STATE_QUATERNION_Packet');
 
@@ -130,6 +132,9 @@ HIL_GPS_0.MsgID = uint32(113);
 HIL_GPS_0.SystemID = uint8(2);
 HIL_GPS_0.ComponentID = uint8(51);
 HIL_GPS_0.Sequence = uint8(0);
+
+HIL_ACTUATOR_CONTROLS_0 = Simulink.Bus.createMATLABStruct( ...
+    'SL_Bus_MAVLink_HIL_ACTUATOR_CONTROLS_Packet');
 
 %% gear
 % each gear r_g_cg is a 3x1 vec spanning the rows of this mat
